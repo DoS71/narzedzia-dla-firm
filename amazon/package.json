@@ -1,0 +1,10 @@
+{
+  "name": "amazon-anulacje-zwroty",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Amazon.de: anulacje i zwroty z raportów Seller Central — liczone w przeglądarce, nic nie wychodzi na zewnątrz.",
+  "scripts": { "dev": "vite", "build": "tsc -b && vite build", "preview": "vite preview" },
+  "dependencies": { "react": "19.3.0", "react-dom": "19.3.0" },
+  "devDependencies": { "@types/react": "19.3.0", "@types/react-dom": "19.3.0", "@vitejs/plugin-react": "6.1.1", "typescript": "6.0.3", "vite": "8.3.0" }
+}

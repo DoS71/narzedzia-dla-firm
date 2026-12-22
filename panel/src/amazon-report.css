@@ -1,0 +1,28 @@
+
+.amz-report-filters { padding: 18px 20px; }
+.amz-report-search { display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; background: #0f121b; color: var(--muted); }
+.amz-report-search input { flex: 1; margin: 0; padding: 12px 0; border: 0; background: transparent; font-size: 14px; }
+.amz-report-search input:focus { outline: none; }
+.amz-report-search button { border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.amz-report-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 12px 0 8px; }
+.amz-report-row .secondary-button { margin-left: auto; width: auto; display: inline-flex; gap: 6px; }
+.amz-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.amz-seg button { padding: 7px 11px; border: 0; border-right: 1px solid var(--line); background: transparent; color: #98a2b8; font-size: 11.5px; cursor: pointer; }
+.amz-seg button:last-child { border-right: 0; }
+.amz-seg button.is-on { background: rgba(255, 153, 0, .14); color: #ffc46b; }
+.amz-report-dates { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
+.amz-report-dates input { width: auto; margin: 0; padding: 6px 8px; }
+.amz-report-tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: var(--section-gap, 24px); }
+.amz-report-tiles > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); }
+.amz-report-tiles span { display: block; color: var(--muted); font-size: 11px; }
+.amz-report-tiles b { display: block; margin-top: 6px; font-size: 20px; color: #f1f4fb; }
+.amz-report-tiles small { display: block; margin-top: 3px; color: #7d879c; font-size: 10.5px; }
+.amz-report-table h3 { display: inline-flex; align-items: center; gap: 7px; }
+.amz-report-table th { cursor: pointer; white-space: nowrap; user-select: none; }
+.amz-report-table th.is-sorted { color: #ffc46b; }
+.amz-report-table td small { display: block; }
+.amz-report-asin { color: #8f99ac; font-size: 10.5px; }
+.amz-report-title { max-width: 360px; overflow: hidden; color: #6f788c; font-size: 10.5px; text-overflow: ellipsis; white-space: nowrap; }
+.amz-report-parent, .amz-report-file { color: #8f99ac; font-size: 11px; }
+.amz-report-table tr.is-used td:first-child { box-shadow: inset 3px 0 0 #ff9900; }
+@media (max-width: 760px) { .amz-report-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

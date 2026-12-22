@@ -1,0 +1,14 @@
+{
+  "name": "BOK · Twoja Firma",
+  "short_name": "BOK",
+  "description": "Panel obsługi klienta",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#262626",
+  "theme_color": "#333333",
+  "icons": [
+    { "src": "/ikona-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/ikona-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

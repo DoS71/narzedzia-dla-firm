@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Narzędzia do sklepów — demo</title>
+  <link rel="stylesheet" href="src/narzedzia.css">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 0 auto; padding: 32px 16px; color: #1d2333; background: #fff; }
+    .produkt { border: 1px solid #e3e6ef; border-radius: 12px; padding: 20px; margin: 18px 0; }
+    .price { font-size: 26px; font-weight: 700; } .muted { color: #5b6275; }
+    input[name=quantity] { width: 90px; padding: 6px 8px; }
+  </style>
+</head>
+<body>
+  <h1>Narzędzia do sklepów — demo</h1>
+  <p class="muted">Trzy skrypty, które dopisuje się raz do szablonu sklepu (Shoper, Shopify, WooCommerce…), bez abonamentu za dodatek.</p>
+
+  <section class="produkt">
+    <h2>1. Tabela pakietów</h2>
+    <p>Karton klapowy 30×20×15 · <span class="price">2,49 zł</span> <span class="muted" data-cena-za-sztuke data-cena-z=".price" data-sztuk="1"></span></p>
+    <label>Ilość: <input name="quantity" type="number" value="1" min="1"></label>
+    <div data-tabela-pakietow data-cena-z=".price" data-progi="1:0,10:5,50:12,100:18,500:25" data-ilosc="input[name=quantity]"></div>
+  </section>
+
+  <section class="produkt">
+    <h2>2. Kalkulator na wymiar</h2>
+    <p class="muted">Klient wpisuje wymiary i od razu widzi cenę, zamiast pisać zapytanie.</p>
+    <div data-kalkulator-wymiar data-cena-m2="3.20" data-start="0.35" data-rabaty="1:0,50:8,200:15"></div>
+  </section>
+
+  <section class="produkt">
+    <h2>3. Cena za sztukę w paczce</h2>
+    <p>Taśma pakowa — paczka 36 szt. · <span class="price2" style="font-weight:700">89,64 zł</span> · <span data-cena-za-sztuke data-cena-z=".price2" data-sztuk="36"></span></p>
+  </section>
+
+  <script src="src/tabela-pakietow.js" defer></script>
+  <script src="src/kalkulator-wymiar.js" defer></script>
+  <script src="src/cena-za-sztuke.js" defer></script>
+</body>
+</html>

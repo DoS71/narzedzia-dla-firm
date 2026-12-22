@@ -1,0 +1,6 @@
+[
+  { "sku": "KARTON-20", "opis": "Karton klapowy 20×20×10 (przykład)", "kategoria": "Kartony", "dostawca": "Dostawca A", "ean": "" },
+  { "sku": "KARTON-30", "opis": "Karton klapowy 30×20×15 (przykład)", "kategoria": "Kartony", "dostawca": "Dostawca A", "ean": "" },
+  { "sku": "TASMA-48", "opis": "Taśma pakowa 48 mm (przykład)", "kategoria": "Materiały", "dostawca": "Dostawca B", "ean": "" },
+  { "sku": "FOLIA-B", "opis": "Folia bąbelkowa 50 cm (przykład)", "kategoria": "Materiały", "dostawca": "Dostawca C", "ean": "" }
+]

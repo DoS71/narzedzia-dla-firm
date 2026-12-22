@@ -1,0 +1,20 @@
+:root { color-scheme: dark; font-family: "Lexend", system-ui, sans-serif; --bg: #0a0f1e; --panel: #111a2f; --line: #222d4b; --muted: #8b94b4; --text: #e9ecf7; --accent: #7f8aff; --red: #e57578; --green: #66d39a; color: var(--text); }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 75% 0%, rgba(40, 52, 120, .12), transparent 34%), var(--bg); }
+main { max-width: 1100px; margin: 0 auto; padding: 36px 16px 60px; }
+h1 { margin: 0 0 6px; } h2 { margin: 0 0 14px; font-size: 17px; }
+.muted { color: var(--muted); } .red { color: var(--red); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.drop { display: grid; gap: 6px; margin: 22px 0 12px; padding: 22px; border: 1px dashed var(--accent); border-radius: 12px; cursor: pointer; background: rgba(127, 138, 255, .06); }
+.drop input { display: none; } .drop strong { color: var(--accent); } .drop span { color: var(--muted); font-size: 14px; }
+.files { margin: 0 0 18px; padding-left: 18px; color: var(--muted); font-size: 13px; } .files .bad { color: var(--red); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 4px; }
+.tile { display: grid; gap: 4px; } .tile small { color: var(--muted); } .tile strong { font-size: 26px; } .tile span { font-size: 12px; }
+.bars { display: flex; align-items: flex-end; gap: 3px; height: 160px; overflow-x: auto; }
+.bar { flex: 1 0 14px; display: grid; grid-template-rows: 1fr auto; height: 100%; text-align: center; }
+.bar i { align-self: end; display: flex; flex-direction: column-reverse; background: rgba(127, 138, 255, .45); border-radius: 3px 3px 0 0; overflow: hidden; }
+.bar b { display: block; background: var(--red); }
+.bar small { font-size: 9px; color: var(--muted); writing-mode: vertical-rl; margin-top: 4px; }
+.legend { font-size: 12px; display: flex; gap: 8px; align-items: center; } .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; } .sw.ok { background: rgba(127, 138, 255, .45); } .sw.bad { background: var(--red); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); } th { color: var(--muted); font-weight: 500; }
+.empty { margin-top: 30px; } footer { margin-top: 30px; font-size: 13px; }

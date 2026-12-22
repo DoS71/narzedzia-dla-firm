@@ -1,0 +1,30 @@
+{
+  "name": "bok-panel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "api": "php scripts/lokalnie.php .lokalnie --demo && BOK_PRIVATE_DIR=\"$PWD/.lokalnie\" php -S 127.0.0.1:8787 -t public",
+    "build": "tsc -b && vite build",
+    "test": "node test/api.mjs",
+    "deploy": "echo \"Wdrozenie: skopiuj dist/ na swoj hosting (patrz README)\""
+  },
+  "dependencies": {
+    "lucide-react": "1.47.0",
+    "qrcode": "1.5.4",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-router-dom": "7.18.4"
+  },
+  "devDependencies": {
+    "@types/qrcode": "1.5.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "basic-ftp": "5.3.1",
+    "dotenv": "16.6.1",
+    "typescript": "6.0.3",
+    "vite": "8.3.0"
+  }
+}

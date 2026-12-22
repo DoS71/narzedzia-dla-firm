@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.*
+*.local
+*.tsbuildinfo
+.lokalnie
+.remament-private
+.bok-private
+.dos-os-private

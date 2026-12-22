@@ -1,0 +1,19 @@
+
+.team-members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.team-member { --tm: #6c77f0; display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid color-mix(in srgb, var(--tm) 35%, var(--line)); border-radius: 6px; background: linear-gradient(160deg, color-mix(in srgb, var(--tm) 10%, transparent), transparent 60%), #151924; }
+.team-member.is-claude { --tm: #d97757; }
+.team-member.is-claude-light { --tm: #eba083; }
+.team-member header { display: flex; align-items: center; gap: 12px; }
+.team-member h3 { margin: 0; font-size: 16px; }
+.team-member header small { color: var(--muted); font-size: 11.5px; }
+.team-member-avatar { display: grid; place-items: center; flex: none; width: 46px; height: 46px; border-radius: 6px; background: var(--tm); color: #fff; font-size: 20px; font-weight: 800; box-shadow: 0 6px 18px color-mix(in srgb, var(--tm) 35%, transparent); }
+.team-member.is-dawid .team-member-avatar { background: linear-gradient(135deg, #8b95ff, #283ad9); }
+.team-member-label { margin: 4px 0 0; color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.team-member ul { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.team-member li { display: inline-flex; align-items: center; gap: 2px; padding: 4px 4px 4px 10px; border: 1px solid color-mix(in srgb, var(--tm) 35%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--tm) 10%, transparent); font-size: 12px; }
+.team-member li button { display: grid; place-items: center; width: 20px; height: 20px; border: 0; border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer; opacity: .55; }
+.team-member li:hover button { opacity: 1; }
+.team-member li button:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
+.team-member form { display: flex; gap: 6px; margin-top: auto; padding-top: 4px; }
+.team-member form input { flex: 1; min-width: 0; padding: 7px 11px; border: 1px dashed var(--line); border-radius: 6px; background: transparent; color: var(--text); font-size: 12px; }
+@media (max-width: 1000px) { .team-members { grid-template-columns: 1fr; } }

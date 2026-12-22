@@ -1,0 +1,94 @@
+{
+  "name": "BOK — przyjmowanie maili do panelu",
+  "nodes": [
+    {
+      "parameters": {
+        "format": "resolved",
+        "options": {
+          "customEmailConfig": "[\"UNSEEN\"]"
+        }
+      },
+      "id": "b0000001-0000-4000-8000-000000000001",
+      "name": "Nowe maile (IMAP)",
+      "type": "n8n-nodes-base.emailReadImap",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "credentials": {
+        "imap": {
+          "id": "",
+          "name": "Skrzynka BOK (IMAP)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Zamienia nowy mail w wiadomość dla panelu BOK.\n// Rozpoznaje jedno pytanie: „gdzie jest kod odbioru paczki?\" (PL / DE / EN)\n// i od razu podkłada gotowy szkic odpowiedzi. Każdy inny mail trafia do panelu bez szkicu.\nconst pickup = [/kod odbioru/i, /abholcode/i, /abhol-?pin/i, /pickup code/i, /collection code/i];\nconst trackingPattern = /\\b(JJD\\d{10,}|\\d{11,20}|[A-Z]{2}\\d{9}[A-Z]{2})\\b/;\nconst FIRMA = 'Twoja Firma';\nconst out = [];\nfor (const item of $input.all()) {\n  const mail = item.json;\n  const text = mail.textPlain ?? mail.text ?? '';\n  const subject = mail.subject ?? '';\n  const from = (mail.from?.value?.[0]?.address) ?? String(mail.from ?? '').replace(/^.*<|>.*$/g, '');\n  const to = (mail.to?.value?.[0]?.address) ?? String(mail.to ?? '').replace(/^.*<|>.*$/g, '');\n  const isPickup = pickup.some((re) => re.test(`${subject}\\n${text}`));\n  const tracking = (`${subject}\\n${text}`.match(trackingPattern) ?? [])[1] ?? '';\n  const draft = isPickup\n    ? `Dzień dobry,\\n\\nzgłosiliśmy u przewoźnika prośbę o ponowne przesłanie kodu odbioru na numer telefonu podany w zamówieniu.${tracking ? ` Numer śledzenia: ${tracking}.` : ''}\\n\\nJeśli kod nie dotrze w ciągu 24 godzin, prosimy o odpowiedź na tę wiadomość.\\n\\nPozdrawiamy\\n${FIRMA}`\n    : '';\n  out.push({ json: {\n    msg_id: mail.messageId ?? `${from}|${mail.date}|${subject}`,\n    sprawa_id: `mail|${from}|${subject.replace(/^(re|aw|fwd?):\\s*/gi, '')}`,\n    otrzymano: mail.date ?? new Date().toISOString(),\n    kanal: 'sklep', konto: to, kanal_odpowiedzi: 'mail', do_kogo: from, klient: from,\n    temat: subject, tresc: text,\n    kolejka: isPickup ? 'wysylka' : 'sprawdzenie',\n    rodzaj: isPickup ? 'kod_odbioru' : '',\n    sugestia_ai: draft,\n    instrukcja: isPickup ? 'Zgłoś u przewoźnika ponowne wysłanie kodu na telefon z zamówienia, potem wyślij szkic.' : '',\n  } });\n}\nreturn out;"
+      },
+      "id": "b0000001-0000-4000-8000-000000000002",
+      "name": "Wiadomość dla panelu",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://bok.twojadomena.pl/api/?action=n8n_ingest",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {}
+      },
+      "id": "b0000001-0000-4000-8000-000000000003",
+      "name": "Do panelu BOK",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "BOK panel — token (Authorization: Bearer …)"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Nowe maile (IMAP)": {
+      "main": [
+        [
+          {
+            "node": "Wiadomość dla panelu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wiadomość dla panelu": {
+      "main": [
+        [
+          {
+            "node": "Do panelu BOK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

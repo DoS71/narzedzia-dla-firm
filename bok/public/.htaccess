@@ -1,0 +1,33 @@
+Options -MultiViews -Indexes
+RewriteEngine On
+RewriteBase /
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+# PHP na Hostido potrafi zgubić nagłówek Authorization — przekazujemy go jawnie (token n8n).
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+# Dane i konfiguracja panelu. Ten katalog ma też własne „Require all denied".
+RewriteRule (^|/)\.bok-private(?:/|$) - [F,L,NC]
+# Kod PHP i schemat bazy — tylko do dołączania przez api/index.php.
+RewriteRule ^api/_lib(?:/|$) - [F,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.html [L]
+<FilesMatch "^\.">
+Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|md)$">
+Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "no-referrer"
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "^index\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>

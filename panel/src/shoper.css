@@ -1,0 +1,28 @@
+
+.shoper-migration { display: grid; gap: 14px; }
+.shoper-stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.shoper-stage { display: grid; align-content: start; gap: 8px; padding: 14px; }
+.shoper-stage header { display: flex; align-items: center; gap: 8px; }
+.shoper-stage header small { margin-left: auto; color: var(--muted); }
+.shoper-stage-no { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 50, 255, .22); color: #7f95ff; font-size: 11px; font-weight: 700; }
+.shoper-stage.is-done { border-color: rgba(77, 107, 255, .55); }
+.shoper-stage ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.shoper-stage li { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.shoper-stage li > span { flex: 1; }
+.shoper-stage li.is-done > span { color: var(--muted); text-decoration: line-through; }
+.shoper-stage li .icon-button { opacity: 0; }
+.shoper-stage li:hover .icon-button { opacity: 1; }
+.shoper-stage form input { width: 100%; }
+.shoper-work-form { display: grid; grid-template-columns: 150px 1fr 80px 1fr auto; gap: 8px; }
+.shoper-work-list { display: grid; gap: 2px; margin: 8px 0 0; padding: 0; list-style: none; }
+.shoper-work-list li { display: grid; grid-template-columns: 90px 1fr auto auto; align-items: center; gap: 12px; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+.shoper-work-list time, .shoper-work-list em { color: var(--muted); font-size: 12px; font-style: normal; }
+.shoper-work-list div { display: grid; gap: 2px; }
+.shoper-work-list small { color: var(--muted); }
+@media (max-width: 760px) { .shoper-work-form { grid-template-columns: 1fr 1fr; } .shoper-work-form input[name="title"], .shoper-work-form input[name="note"] { grid-column: 1 / -1; } .shoper-stage li .icon-button { opacity: 1; } }
+.shoper-add { display: inline-flex; align-items: center; gap: 4px; justify-self: start; padding: 4px 8px; border: 1px dashed var(--line); border-radius: 6px; background: none; color: var(--muted); font-size: 12px; cursor: pointer; }
+.shoper-add:hover { color: #7f95ff; border-color: #7f95ff; }
+.shoper-stage header strong { font-size: 14px; }
+.shoper-work-form input, .shoper-stage form input { min-width: 0; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, .03); color: inherit; font: inherit; font-size: 13px; color-scheme: dark; }
+.shoper-work-form input:focus, .shoper-stage form input:focus { outline: none; border-color: #4d6bff; }
+.shoper-work-list strong { font-size: 13px; }

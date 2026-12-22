@@ -1,0 +1,113 @@
+{
+  "name": "BOK — wysyłka z panelu",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bok-panel",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "b0000002-0000-4000-8000-000000000001",
+      "name": "Klik „Wyślij” w panelu",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "bok-panel"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Panel podpisuje każde wywołanie sekretem z Ustawień. Wpisz ten sam sekret tutaj (albo w zmiennej środowiskowej n8n).\nconst SECRET = $env.BOK_PANEL_SECRET ?? 'WPISZ_SEKRET_Z_USTAWIEN_PANELU';\nconst item = $input.first().json;\nif ((item.headers['x-bok-panel-secret'] ?? '') !== SECRET) throw new Error('Zły sekret panelu');\nconst b = item.body;\nif (b.akcja !== 'wyslij') throw new Error('Nieznana akcja');\nreturn [{ json: { from: b.konto, to: b.do_kogo, subject: b.temat, text: b.tekst, klucz: b.klucz } }];"
+      },
+      "id": "b0000002-0000-4000-8000-000000000002",
+      "name": "Sprawdź sekret",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $json.from }}",
+        "toEmail": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.text }}",
+        "options": {}
+      },
+      "id": "b0000002-0000-4000-8000-000000000003",
+      "name": "Wyślij mail (SMTP)",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        0
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "",
+          "name": "Skrzynka BOK (SMTP)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, msg_id: $json.messageId ?? '' }) }}",
+        "options": {}
+      },
+      "id": "b0000002-0000-4000-8000-000000000004",
+      "name": "Odpowiedź dla panelu",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Klik „Wyślij” w panelu": {
+      "main": [
+        [
+          {
+            "node": "Sprawdź sekret",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sprawdź sekret": {
+      "main": [
+        [
+          {
+            "node": "Wyślij mail (SMTP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wyślij mail (SMTP)": {
+      "main": [
+        [
+          {
+            "node": "Odpowiedź dla panelu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
